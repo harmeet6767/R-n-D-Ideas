@@ -135,3 +135,5 @@ If you build the CSM, don't lock the SPD (Serial Presence Detect) profiles. Let 
 If you build the DT-hBN drive, ensure it has standard M.2 keying. Do not require proprietary software to format it.
 
 Some of us are trying to keep 10-year-old PCs alive, and we don't want to buy a whole new motherboard just to use your immortal storage.
+
+###### theres nothing else.... yet.
