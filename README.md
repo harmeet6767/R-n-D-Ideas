@@ -20,18 +20,18 @@ Target: Solving the DRAM Refresh Power Penalty
 
 Current DRAM relies on microscopic capacitors that leak electricity constantly. This forces the memory controller to waste massive amounts of energy and generate unnecessary heat by refreshing the data ~60,000 times per second.
 
-The Core Concept
+# The Core Concept
 
 CSM utilizes standard CMOS transistors embedded with a layer of self-assembling silicon nanocrystals. Electrons are trapped within these crystalline "islands" to store the 1s and 0s. Because the nanocrystals hold a charge far more efficiently than standard capacitors, CSM remains perfectly volatile, but it can hold its state for much longer (approx. 1 second).
 
-The Architecture: Demand-Driven Refresh
+# The Architecture: Demand-Driven Refresh
 
 To eliminate "Refresh Collision" stutter, CSM uses a dual-state architecture:
 
 · Idle State (1Hz Refresh): When the device is asleep, the controller drops the refresh rate to just once per second. Power consumption and heat drop to near-zero.
 · Active State (V-Blank Sync): During heavy workloads, the memory controller triggers an On-Demand Refresh. It syncs the refresh cycle exactly with the screen's V-Blank interval (the 1ms window between frames when the CPU isn't requesting data). Zero latency. Zero frame drops.
 
-Schematics
+# Schematics
 
 ```text
 STANDARD DRAM (The Leaky Bucket):
@@ -65,24 +65,24 @@ STATE: ACTIVE / GAMING
 (Refreshes perfectly in the gap between frames. Zero stutter.)
 ```
 
-The Honest Flaws
+# The Honest Flaws
 
 · Write Speed vs. Retention: A 1nm oxide layer allows for nanosecond write speeds, but electrons tunnel back out just as fast. A thicker oxide layer holds the charge for 1 second but introduces microsecond-level write latency.
 · VRM Sensitivity: Requires a flawless Voltage Regulator Module. If the voltage spikes wildly, the nanocrystals could undergo thermal runaway and melt.
 
 ---
 
-Part 2: Deep-Trap Hexagonal Boron Nitride (DT-hBN)
+## Part 2: Deep-Trap Hexagonal Boron Nitride (DT-hBN)
 
 Target: Solving the NAND Endurance and Retention Crisis
 
 Current 3D NAND flash is reaching a physical wall. We are blasting electrons through a thin tunnel oxide layer, which degrades the cell with every write cycle. This results in limited endurance, data rot when drives are unpowered, and the dreaded "write cliff" once the SLC cache is exhausted.
 
-The Core Concept
+## The Core Concept
 
 Instead of trapping electrons in a floating gate, we replace the charge-trap layer with Hexagonal Boron Nitride (h-BN), a 2D "white graphene" material. By deliberately engineering the crystal lattice with "deep defects" (atomic pits), we can trap electrons in a state that requires immense energy to escape. Because the data is stored physically in a heat-proof, chemically stable crystal lattice, there is no oxide degradation, and no electron leakage.
 
-The Architecture: Burst-Flush-Burst
+## The Architecture: Burst-Flush-Burst
 
 To solve the write-speed bottleneck, DT-hBN utilizes a smart controller algorithm rather than a hard throttle:
 
@@ -91,7 +91,7 @@ To solve the write-speed bottleneck, DT-hBN utilizes a smart controller algorith
 3. Repeat: The cache empties, and the drive bursts again at full speed.
 4. Result: You can write a 300GB file in under 90 seconds, never dropping below SATA speeds (550 MB/s).
 
-Schematics
+## Schematics
 
 ```text
 CURRENT 3D NAND (The Leaky Bucket):
@@ -109,14 +109,14 @@ DEEP-TRAP H-BN (The Atomic Cage):
 [ Silicon Substrate ]
 ```
 
-The Enhanced Pros
+## The Pros
 
 1. Insane Endurance: h-BN doesn't degrade like tunnel oxide. Billions of write cycles.
 2. Data Retention: Electrons are trapped in deep physical pits. Can sit unpowered for 50+ years.
 3. Extreme Thermal Stability: Withstands temperatures up to 1,000°C.
 4. Radiation Hardened: Highly resistant to cosmic radiation and EMPs.
 
-The Honest Flaws
+## The Honest Flaws
 
 · Defect Engineering: Growing 2D h-BN with a precise and uniform density of deep traps is incredibly difficult. Too many defects cause short circuits; too few and it can't store a charge. Requires precise CVD (Chemical Vapor Deposition) tuning.
 · High Write Voltage: Pushing electrons into deep traps requires higher voltage, generating heat.
@@ -124,7 +124,7 @@ The Honest Flaws
 
 ---
 
-The Modder's Manifesto (The Ask)
+### The Modder's Manifesto (The Ask)
 
 I am not asking for a job or money. I am explicitly giving these concepts to the engineering community to manufacture, if you find them viable.
 
