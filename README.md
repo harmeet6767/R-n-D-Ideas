@@ -1,10 +1,10 @@
 
-Theoretical Memory Architectures: Solving the DRAM and NAND Physical Limits
+# Theoretical Memory Architectures: Solving the DRAM and NAND Physical Limits
 
 Author: Max Yashin (13-year-old hardware modder, Yaroslavl, Russia)
 Status: Defending the 100mAh CyanogenMod Tablet, fighting closed-source blobs.
 
-Introduction
+# Introduction
 
 I am a hardware modder. I don't have a cleanroom lab or a corporate R&D budget. I spend my time flashing custom ROMs, fixing dead eMMCs, bypassing locked bootloaders, and arguing with people on 4PDA.
 
@@ -14,7 +14,7 @@ If any engineer thinks these concepts hold water, run a simulation. If they are 
 
 ---
 
-Part 1: Crystal-Seed Memory (CSM)
+# Part 1: Crystal-Seed Memory (CSM)
 
 Target: Solving the DRAM Refresh Power Penalty
 
